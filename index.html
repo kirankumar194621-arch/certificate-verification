@@ -4,17 +4,12 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Certificate Verification Portal</title>
-  <!-- Load Roboto / Inter fonts for clean Material-style typography -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Roboto:wght@400;500;700&display=swap" rel="stylesheet" />
-  <!-- Tailwind CSS for responsive layout utilities -->
   <script src="https://cdn.tailwindcss.com"></script>
 
   <style>
-    /* ==========================================================================
-       CUSTOM DESIGN TOKENS & MATERIAL-STYLE COMPONENTS
-       ========================================================================== */
     :root {
       --primary-indigo: #3949ab;
       --primary-indigo-hover: #303f9f;
@@ -43,9 +38,6 @@
       overflow-x: hidden;
     }
 
-    /* ==========================================================================
-       PRE-SCREEN: CAPTCHA OVERLAY (Matches STEP 1.jpg)
-       ========================================================================== */
     #captcha-screen {
       position: fixed;
       inset: 0;
@@ -104,7 +96,6 @@
       transition: border-color 0.2s ease;
     }
 
-    /* Spinner animation while verifying CAPTCHA */
     .captcha-spinner {
       width: 20px;
       height: 20px;
@@ -118,9 +109,6 @@
       to { transform: rotate(360deg); }
     }
 
-    /* ==========================================================================
-       VERTICAL STEPPER RAIL (Matches STEP 2 to STEP 6)
-       ========================================================================== */
     .app-container {
       max-width: 680px;
       margin: 0 auto;
@@ -130,7 +118,6 @@
       padding: 24px 20px 40px 16px;
     }
 
-    /* Left vertical rail column */
     .stepper-rail {
       width: 44px;
       flex-shrink: 0;
@@ -140,7 +127,6 @@
       align-items: center;
     }
 
-    /* Continuous thin vertical gray line running down the rail */
     .stepper-rail::before {
       content: '';
       position: absolute;
@@ -187,9 +173,6 @@
       background-color: var(--upcoming-gray);
     }
 
-    /* ==========================================================================
-       CONSENT TOGGLE SWITCH (Matches STEP 2 & STEP 3.jpg)
-       ========================================================================== */
     .consent-toggle-btn {
       position: relative;
       width: 42px;
@@ -229,9 +212,6 @@
       background-color: var(--pink-accent);
     }
 
-    /* ==========================================================================
-       MATERIAL FILLED INPUTS (Matches STEP 4 & STEP 5.jpg)
-       ========================================================================== */
     .material-field {
       background-color: var(--field-bg);
       border-top-left-radius: 6px;
@@ -283,9 +263,6 @@
       opacity: 1;
     }
 
-    /* ==========================================================================
-       STEPPER BUTTONS (Matches subtle elevated soft-gray buttons in screenshots)
-       ========================================================================== */
     .stepper-btn {
       background-color: #f8f9fa;
       color: #1f2937;
@@ -311,7 +288,6 @@
       box-shadow: none;
     }
 
-    /* Smooth fade-in for step transitions */
     .step-panel {
       animation: fadeSlideIn 0.25s ease forwards;
     }
@@ -330,27 +306,18 @@
 </head>
 <body>
 
-  <!-- ========================================================================
-       PRE-SCREEN: CAPTCHA VERIFICATION OVERLAY (STEP 1.jpg)
-       ======================================================================== -->
   <div id="captcha-screen" role="dialog" aria-modal="true" aria-label="Security Verification">
     <div class="captcha-outer-card">
       <div id="recaptcha-trigger" class="recaptcha-box" role="checkbox" aria-checked="false" tabindex="0">
         <div class="flex items-center gap-4">
-          <div id="recaptcha-checkbox" class="recaptcha-checkbox">
-            <!-- Checkmark or spinner gets injected here dynamically -->
-          </div>
+          <div id="recaptcha-checkbox" class="recaptcha-checkbox"></div>
           <span class="text-[16px] font-normal text-gray-800">I'm not a robot</span>
         </div>
 
-        <!-- reCAPTCHA circular arrow emblem + label -->
         <div class="flex flex-col items-center justify-center text-center pl-2">
           <svg class="w-8 h-8" viewBox="0 0 32 32" fill="none" aria-hidden="true">
-            <!-- Blue top-right arc -->
             <path d="M26.5 14.5C25.8 9.2 21.3 5.2 15.8 5.2C12.2 5.2 9.0 6.9 7.0 9.6L10.3 12.1C11.6 10.4 13.6 9.3 15.8 9.3C19.1 9.3 21.8 11.7 22.4 14.8H19.4L24.5 19.9L29.5 14.8H26.5V14.5Z" fill="#1C3AA9" />
-            <!-- Lighter blue/gray bottom-left arc -->
             <path d="M9.6 17.2C10.3 20.3 13.0 22.7 16.2 22.7C18.4 22.7 20.4 21.6 21.7 19.9L25.0 22.4C23.0 25.1 19.8 26.8 16.2 26.8C10.7 26.8 6.2 22.8 5.5 17.5H2.5L7.5 12.4L12.6 17.5H9.6V17.2Z" fill="#4285F4" />
-            <!-- Gray accent arrow -->
             <path d="M5.5 17.5C6.2 22.8 10.7 26.8 16.2 26.8C18.5 26.8 20.6 26.1 22.3 24.9L19.8 21.6C18.8 22.3 17.5 22.7 16.2 22.7C13.0 22.7 10.3 20.3 9.6 17.2H12.6L7.5 12.1L2.5 17.2H5.5V17.5Z" fill="#ABABAB" />
           </svg>
           <span class="text-[10px] font-medium text-gray-500 mt-0.5 tracking-tight">reCAPTCHA</span>
@@ -359,31 +326,16 @@
     </div>
   </div>
 
-  <!-- ========================================================================
-       MAIN APPLICATION: 4-STEP VERTICAL STEPPER PORTAL
-       ======================================================================== -->
   <main id="main-portal" class="app-container hidden">
-    <!-- Left Vertical Stepper Rail -->
     <aside class="stepper-rail" aria-label="Verification Progress">
-      <!-- Completed Steps Above Active Step are dynamically placed here -->
       <div id="rail-top" class="flex flex-col items-center gap-4 mb-2"></div>
-
-      <!-- Active Step Circle -->
       <div id="rail-active" class="step-badge active" aria-current="step">1</div>
-
-      <!-- Flexible spacer so upcoming steps sit cleanly at the bottom just like screenshots -->
       <div class="flex-1 min-h-[24px]"></div>
-
-      <!-- Upcoming Steps Below Active Step are dynamically placed here -->
       <div id="rail-bottom" class="flex flex-col items-center gap-4 mt-4"></div>
     </aside>
 
-    <!-- Right Content Area -->
     <section class="flex-1 pl-4 sm:pl-7 pr-1 flex flex-col">
 
-      <!-- ====================================================================
-           STEP 1: IMPORTANT NOTICE & CONSENT (STEP 2.jpg & STEP 3.jpg)
-           ==================================================================== -->
       <div id="step-1" class="step-panel flex-1 flex flex-col">
         <h1 class="text-center font-bold text-[19px] sm:text-[21px] leading-snug tracking-tight text-gray-950 mt-2 mb-7">
           IMPORTANT, PLEASE READ<br />BEFORE CONTINUING
@@ -404,7 +356,6 @@
           </p>
         </div>
 
-        <!-- Consent Toggle Switch Row -->
         <div class="mt-7 flex items-start gap-4">
           <button
             type="button"
@@ -415,7 +366,6 @@
             aria-labelledby="consent-label"
           >
             <span id="consent-thumb" class="consent-toggle-thumb">
-              <!-- Starts with a white minus icon; switches to a white checkmark when toggled -->
               <svg id="icon-minus" class="w-3 h-3" viewBox="0 0 16 16" fill="none">
                 <path d="M4 8H12" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" />
               </svg>
@@ -430,7 +380,6 @@
           </label>
         </div>
 
-        <!-- Bottom-Right Next Button -->
         <div class="mt-6 flex justify-end">
           <button type="button" id="step-1-next" class="stepper-btn" disabled>
             Next
@@ -438,16 +387,12 @@
         </div>
       </div>
 
-      <!-- ====================================================================
-           STEP 2: YOUR DETAILS (STEP 4.jpg)
-           ==================================================================== -->
       <div id="step-2" class="step-panel hidden flex-1 flex flex-col">
         <h2 class="text-center font-bold text-[20px] sm:text-[22px] text-gray-950 mt-1 mb-6">
           Your Details
         </h2>
 
         <form id="form-step-2" class="space-y-5" novalidate>
-          <!-- Your Name -->
           <div>
             <div id="field-verifier-name" class="material-field">
               <label for="verifier-name" class="material-label">Your name*</label>
@@ -464,7 +409,6 @@
             <p id="err-verifier-name" class="text-xs text-red-600 mt-1 hidden">Please enter your full name.</p>
           </div>
 
-          <!-- Your Organisation -->
           <div>
             <div id="field-verifier-org" class="material-field">
               <label for="verifier-org" class="material-label">Your Organisation*</label>
@@ -481,7 +425,6 @@
             <p id="err-verifier-org" class="text-xs text-red-600 mt-1 hidden">Please enter your organisation or role.</p>
           </div>
 
-          <!-- Your Email -->
           <div>
             <div id="field-verifier-email" class="material-field">
               <label for="verifier-email" class="material-label">Your Email*</label>
@@ -498,7 +441,6 @@
             <p id="err-verifier-email" class="text-xs text-red-600 mt-1 hidden">Please enter a valid email address.</p>
           </div>
 
-          <!-- Navigation Buttons -->
           <div class="pt-3 flex items-center justify-between">
             <button type="button" id="step-2-back" class="stepper-btn">
               Back
@@ -510,16 +452,14 @@
         </form>
       </div>
 
-      <!-- ====================================================================
-           STEP 3: DOCUMENT / CERTIFICATE DETAILS (STEP 5.jpg)
-           ==================================================================== -->
       <div id="step-3" class="step-panel hidden flex-1 flex flex-col">
-        <h2 class="text-center font-bold text-[18px] sm:text-[20px] leading-snug text-gray-950 mt-1 mb-6 px-1">
+        <h2 class="text-center font-bold text-[18px] sm:text-[20px] leading-snug text-gray-950 mt-1 mb-3 px-1">
           To verify a certificate or parchment, please enter the following pieces of information exactly as they appear on the document
         </h2>
 
+        <p id="sheet-lookup-status" class="text-xs text-center text-indigo-700 font-medium mb-4 min-h-[1rem]"></p>
+
         <form id="form-step-3" class="space-y-5" novalidate>
-          <!-- Learner Name -->
           <div>
             <div id="field-learner-name" class="material-field">
               <label for="learner-name" class="material-label">Learner Name*</label>
@@ -535,7 +475,6 @@
             <p id="err-learner-name" class="text-xs text-red-600 mt-1 hidden">Please enter the learner's full name as printed on the document.</p>
           </div>
 
-          <!-- Certificate Master Log Number -->
           <div>
             <div id="field-cert-number" class="material-field">
               <label for="cert-number" class="material-label">Certificate Master Log Number*</label>
@@ -551,7 +490,6 @@
             <p id="err-cert-number" class="text-xs text-red-600 mt-1 hidden">Please enter the Certificate Master Log Number.</p>
           </div>
 
-          <!-- Date of Achievement -->
           <div>
             <div id="field-achievement-date" class="material-field">
               <label for="achievement-date" class="material-label">Date of achievement*</label>
@@ -572,7 +510,6 @@
             </div>
           </div>
 
-          <!-- Navigation Buttons -->
           <div class="pt-3 flex items-center justify-between">
             <button type="button" id="step-3-back" class="stepper-btn">
               Back
@@ -584,9 +521,6 @@
         </form>
       </div>
 
-      <!-- ====================================================================
-           STEP 4: CONFIRMATION SCREEN (STEP 6.jpg)
-           ==================================================================== -->
       <div id="step-4" class="step-panel hidden flex-1 flex flex-col">
         <h2 class="text-center font-bold text-[19px] sm:text-[21px] leading-snug text-gray-950 mt-2 mb-6">
           Thank you for your request to verify our certificate. Your request has been sent to the learner that was issued this certificate for authentication..
@@ -604,7 +538,6 @@
           </p>
         </div>
 
-        <!-- Subtle Summary Receipt & Reset Action for Testing -->
         <div class="mt-8 pt-5 border-t border-gray-200">
           <details class="bg-gray-50 rounded-lg p-3.5 text-left text-xs text-gray-700 border border-gray-200">
             <summary class="font-semibold text-gray-900 cursor-pointer select-none">
@@ -628,14 +561,12 @@
     </section>
   </main>
 
-  <!-- ========================================================================
-       APPLICATION LOGIC (CAPTCHA, STEPPER NAVIGATION, VALIDATION & STATE)
-       ======================================================================== -->
   <script>
     (function () {
       'use strict';
 
-      // Application state storing form data across all 4 steps
+      const APPS_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbzsWlb8nazaUyWrN1LoIMzZq2JRHw53qFEtE0Ce8HUNSGJRaxDYzrook0VDthgoH9vW/exec';
+
       const state = {
         captchaVerified: false,
         currentStep: 1,
@@ -648,7 +579,6 @@
         achievementDate: ''
       };
 
-      // DOM References
       const captchaScreen = document.getElementById('captcha-screen');
       const recaptchaTrigger = document.getElementById('recaptcha-trigger');
       const recaptchaCheckbox = document.getElementById('recaptcha-checkbox');
@@ -665,50 +595,84 @@
         4: document.getElementById('step-4')
       };
 
-      // Step 1 controls
       const consentToggle = document.getElementById('consent-toggle');
       const iconMinus = document.getElementById('icon-minus');
       const iconCheck = document.getElementById('icon-check');
       const step1NextBtn = document.getElementById('step-1-next');
 
-      // Step 2 controls
       const formStep2 = document.getElementById('form-step-2');
       const inputVerifierName = document.getElementById('verifier-name');
       const inputVerifierOrg = document.getElementById('verifier-org');
       const inputVerifierEmail = document.getElementById('verifier-email');
       const step2BackBtn = document.getElementById('step-2-back');
 
-      // Step 3 controls
       const formStep3 = document.getElementById('form-step-3');
       const inputLearnerName = document.getElementById('learner-name');
       const inputCertNumber = document.getElementById('cert-number');
       const inputAchievementDate = document.getElementById('achievement-date');
+      const sheetLookupStatus = document.getElementById('sheet-lookup-status');
       const step3BackBtn = document.getElementById('step-3-back');
 
-      // Step 4 controls
       const submissionSummary = document.getElementById('submission-summary');
       const resetPortalBtn = document.getElementById('reset-portal-btn');
 
-      // Inline pencil SVG icon for completed steps in the rail
       const pencilSvg = `
         <svg class="w-4 h-4 text-white" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
           <path d="M13.586 3.586a2 2 0 112.828 2.828l-.793.793-2.828-2.828.793-.793zM11.379 5.793L3 14.172V17h2.828l8.38-8.379-2.83-2.828z" />
         </svg>
       `;
 
-      /* ----------------------------------------------------------------------
-         1. PRE-SCREEN CAPTCHA HANDLER
-         ---------------------------------------------------------------------- */
+      async function loadStudentDetailsFromUrl() {
+        const params = new URLSearchParams(window.location.search);
+        const logValue = (params.get('log') || '').trim();
+
+        if (!logValue) return;
+
+        inputCertNumber.value = logValue;
+        state.certNumber = logValue;
+
+        if (!APPS_SCRIPT_URL || APPS_SCRIPT_URL === 'YOUR_GOOGLE_APPS_SCRIPT_WEB_APP_URL') {
+          sheetLookupStatus.textContent = 'Log number loaded from QR. Add Google Apps Script URL to auto-fill E1 & G1.';
+          return;
+        }
+
+        sheetLookupStatus.textContent = 'Fetching student details from Google Sheet...';
+
+        try {
+          const endpoint = `${APPS_SCRIPT_URL}?log=${encodeURIComponent(logValue)}`;
+          const res = await fetch(endpoint);
+          const data = await res.json();
+
+          if (data && data.found) {
+            if (data.learnerName) {
+              inputLearnerName.value = data.learnerName;
+              state.learnerName = data.learnerName;
+            }
+            if (data.certNumber) {
+              inputCertNumber.value = data.certNumber;
+              state.certNumber = data.certNumber;
+            }
+            if (data.achievementDate) {
+              inputAchievementDate.value = data.achievementDate;
+              state.achievementDate = data.achievementDate;
+            }
+            sheetLookupStatus.textContent = 'Student details loaded from Google Sheet.';
+          } else {
+            sheetLookupStatus.textContent = 'Log number loaded from QR. Matching record not found in sheet.';
+          }
+        } catch (err) {
+          sheetLookupStatus.textContent = 'Could not fetch from Google Sheet. You can enter details manually.';
+        }
+      }
+
       function verifyCaptcha() {
         if (state.captchaVerified) return;
         state.captchaVerified = true;
         recaptchaTrigger.setAttribute('aria-checked', 'true');
 
-        // Show spinner inside the checkbox
         recaptchaCheckbox.style.borderColor = 'transparent';
         recaptchaCheckbox.innerHTML = '<div class="captcha-spinner"></div>';
 
-        // After short delay, show green checkmark then transition to Step 1
         setTimeout(() => {
           recaptchaCheckbox.innerHTML = `
             <svg class="w-6 h-6 text-green-600" viewBox="0 0 24 24" fill="none">
@@ -732,13 +696,9 @@
         }
       });
 
-      /* ----------------------------------------------------------------------
-         2. VERTICAL STEPPER RAIL & PANEL RENDERER
-         ---------------------------------------------------------------------- */
       function renderStepper(targetStep) {
         state.currentStep = targetStep;
 
-        // Toggle active panel visibility
         Object.keys(stepPanels).forEach((stepKey) => {
           const num = Number(stepKey);
           if (num === targetStep) {
@@ -748,10 +708,6 @@
           }
         });
 
-        // Rebuild left vertical rail badges to match screenshots:
-        // - Steps < targetStep appear at top with blue pencil icons (clickable to edit)
-        // - targetStep appears with its number in indigo
-        // - Steps > targetStep appear at bottom in gray circles (except on Step 1 where only 1 is shown)
         railTop.innerHTML = '';
         railBottom.innerHTML = '';
 
@@ -763,17 +719,14 @@
           badge.setAttribute('aria-label', `Edit Step ${i}`);
           badge.innerHTML = pencilSvg;
           badge.addEventListener('click', () => {
-            // Allow going back to edit earlier steps
-            if (targetStep === 4) return; // Lock editing once final request is sent
+            if (targetStep === 4) return;
             renderStepper(i);
           });
           railTop.appendChild(badge);
         }
 
-        // Active badge
         railActive.textContent = String(targetStep);
 
-        // Upcoming badges at the bottom (shown on Steps 2 and 3 just like screenshots)
         if (targetStep > 1 && targetStep < 4) {
           for (let j = targetStep + 1; j <= 4; j++) {
             const upcomingBadge = document.createElement('div');
@@ -786,9 +739,6 @@
         window.scrollTo({ top: 0, behavior: 'smooth' });
       }
 
-      /* ----------------------------------------------------------------------
-         3. STEP 1: CONSENT TOGGLE & NEXT BUTTON
-         ---------------------------------------------------------------------- */
       consentToggle.addEventListener('click', () => {
         state.consentGiven = !state.consentGiven;
         consentToggle.setAttribute('aria-checked', String(state.consentGiven));
@@ -809,9 +759,6 @@
         renderStepper(2);
       });
 
-      /* ----------------------------------------------------------------------
-         4. VALIDATION HELPERS FOR STEPS 2 & 3
-         ---------------------------------------------------------------------- */
       function setFieldError(fieldWrapperId, errorTextId, hasError) {
         const wrapper = document.getElementById(fieldWrapperId);
         const errEl = document.getElementById(errorTextId);
@@ -845,7 +792,6 @@
         );
       }
 
-      // Auto-format slashes as user types dd/mm/yyyy
       inputAchievementDate.addEventListener('input', (e) => {
         let digits = e.target.value.replace(/\D/g, '').slice(0, 8);
         if (digits.length >= 5) {
@@ -857,9 +803,6 @@
         }
       });
 
-      /* ----------------------------------------------------------------------
-         5. STEP 2 FORM SUBMISSION & BACK BUTTON
-         ---------------------------------------------------------------------- */
       step2BackBtn.addEventListener('click', () => renderStepper(1));
 
       formStep2.addEventListener('submit', (e) => {
@@ -884,9 +827,6 @@
         }
       });
 
-      /* ----------------------------------------------------------------------
-         6. STEP 3 FORM SUBMISSION & BACK BUTTON
-         ---------------------------------------------------------------------- */
       step3BackBtn.addEventListener('click', () => renderStepper(2));
 
       formStep3.addEventListener('submit', (e) => {
@@ -908,11 +848,7 @@
           state.certNumber = certVal;
           state.achievementDate = dateVal;
 
-          // Populate summary receipt on Step 4
           populateSummary();
-
-          // NOTE FOR BACKEND INTEGRATION:
-          // You can send `state` to EmailJS, Firebase, or a Google Apps Script webhook here.
           renderStepper(4);
         }
       });
@@ -945,9 +881,6 @@
         return div.innerHTML;
       }
 
-      /* ----------------------------------------------------------------------
-         7. RESET PORTAL FOR REPEAT TESTING
-         ---------------------------------------------------------------------- */
       resetPortalBtn.addEventListener('click', () => {
         state.consentGiven = false;
         consentToggle.setAttribute('aria-checked', 'false');
@@ -957,8 +890,11 @@
 
         formStep2.reset();
         formStep3.reset();
+        loadStudentDetailsFromUrl();
         renderStepper(1);
       });
+
+      loadStudentDetailsFromUrl();
     })();
   </script>
 </body>
