@@ -912,5 +912,21 @@ document.addEventListener("DOMContentLoaded", function () {
   });
 });
 </script>
+  <script>
+document.addEventListener("DOMContentLoaded", function () {
+  const params = new URLSearchParams(window.location.search);
+  const logValue = params.get("log") || params.get("certificatemasterlog");
+  if (!logValue) return;
+
+  document.querySelectorAll("input").forEach(function (input) {
+    const info = ((input.labels && input.labels[0] && input.labels[0].innerText) || input.placeholder || input.name || input.id || "").toLowerCase();
+    if (info.includes("log")) {
+      input.value = logValue.trim();
+      input.dispatchEvent(new Event("input", { bubbles: true }));
+      input.dispatchEvent(new Event("change", { bubbles: true }));
+    }
+  });
+});
+</script>
 </body>
 </html>
