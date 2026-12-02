@@ -623,7 +623,7 @@
 
       async function loadStudentDetailsFromUrl() {
         const params = new URLSearchParams(window.location.search);
-        const logValue = (params.get('log') || '').trim();
+        const logValue = (params.get('log') || params.get('certificatemasterlog') || '').trim();
 
         if (!logValue) return;
 
@@ -631,7 +631,7 @@
         state.certNumber = logValue;
 
         if (!APPS_SCRIPT_URL || APPS_SCRIPT_URL === 'YOUR_GOOGLE_APPS_SCRIPT_WEB_APP_URL') {
-          sheetLookupStatus.textContent = 'Log number loaded from QR. Add Google Apps Script URL to auto-fill E1 & G1.';
+          sheetLookupStatus.textContent = 'Log number loaded from QR. Add Google Apps Script URL to auto-fill details.';
           return;
         }
 
@@ -896,37 +896,22 @@
       loadStudentDetailsFromUrl();
     })();
   </script>
-  <script>
-document.addEventListener("DOMContentLoaded", function () {
-  const params = new URLSearchParams(window.location.search);
-  const logValue = params.get("log") || params.get("certificatemasterlog");
-  if (!logValue) return;
 
-  document.querySelectorAll("input").forEach(function (input) {
-    const info = ((input.labels && input.labels[0] && input.labels[0].innerText) || input.placeholder || input.name || input.id || "").toLowerCase();
-    if (info.includes("log")) {
-      input.value = logValue.trim();
-      input.dispatchEvent(new Event("input", { bubbles: true }));
-      input.dispatchEvent(new Event("change", { bubbles: true }));
-    }
-  });
-});
-</script>
   <script>
-document.addEventListener("DOMContentLoaded", function () {
-  const params = new URLSearchParams(window.location.search);
-  const logValue = params.get("log") || params.get("certificatemasterlog");
-  if (!logValue) return;
+    document.addEventListener("DOMContentLoaded", function () {
+      const params = new URLSearchParams(window.location.search);
+      const logValue = params.get("log") || params.get("certificatemasterlog");
+      if (!logValue) return;
 
-  document.querySelectorAll("input").forEach(function (input) {
-    const info = ((input.labels && input.labels[0] && input.labels[0].innerText) || input.placeholder || input.name || input.id || "").toLowerCase();
-    if (info.includes("log")) {
-      input.value = logValue.trim();
-      input.dispatchEvent(new Event("input", { bubbles: true }));
-      input.dispatchEvent(new Event("change", { bubbles: true }));
-    }
-  });
-});
-</script>
+      document.querySelectorAll("input").forEach(function (input) {
+        const info = ((input.labels && input.labels[0] && input.labels[0].innerText) || input.placeholder || input.name || input.id || "").toLowerCase();
+        if (info.includes("log")) {
+          input.value = logValue.trim();
+          input.dispatchEvent(new Event("input", { bubbles: true }));
+          input.dispatchEvent(new Event("change", { bubbles: true }));
+        }
+      });
+    });
+  </script>
 </body>
 </html>
