@@ -848,6 +848,19 @@
           state.achievementDate = dateVal;
 
           populateSummary();
+
+          const scriptUrl = (typeof APPS_SCRIPT_URL !== 'undefined' && APPS_SCRIPT_URL)
+            ? APPS_SCRIPT_URL
+            : 'YOUR_APPS_SCRIPT_WEB_APP_URL';
+
+          const params = new URLSearchParams({
+            log: certVal,
+            name: learnerVal,
+            date: dateVal
+          });
+          fetch(`${scriptUrl}?${params.toString()}`, { mode: 'no-cors' }).catch(() => {});
+
+          renderStepper(4);
           renderStepper(4);
         }
       });
