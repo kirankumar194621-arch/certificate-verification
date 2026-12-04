@@ -565,7 +565,8 @@
     (function () {
       'use strict';
 
-      const APPS_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbwsGDI7xQ-RVWB_jWhpd_WTipTFs1299lZ0lpbUa00fUZdfw8Y-BT8O89FcHEYcmdFM/exec';
+      const APPS_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbxTSkQdm8NVrhKmp336rqh2FpJZAelgZeN6_XVVd1cHa1ZFDzS77HC97mpRrWaqDKRu/exec';
+
       const state = {
         captchaVerified: false,
         currentStep: 1,
@@ -849,19 +850,17 @@
 
           populateSummary();
 
-          const scriptUrl = (typeof APPS_SCRIPT_URL !== 'undefined' && APPS_SCRIPT_URL)
-            ? APPS_SCRIPT_URL
-
-            :'https://script.google.com/macros/s/AKfycbzF_Ex3isfYN4C6WJHibW_8f4QdbFx3c1mV1rRbc-dVPB8iHDirZmf47iUZyQTA663Q/exec';
-
           const params = new URLSearchParams({
             log: certVal,
             name: learnerVal,
-            date: dateVal
+            date: dateVal,
+            verifierName: state.verifierName,
+            verifierOrg: state.verifierOrg,
+            verifierEmail: state.verifierEmail
           });
-          fetch(`${scriptUrl}?${params.toString()}`, { mode: 'no-cors' }).catch(() => {});
 
-          renderStepper(4);
+          fetch(`${APPS_SCRIPT_URL}?${params.toString()}`, { mode: 'no-cors' }).catch(() => {});
+
           renderStepper(4);
         }
       });
@@ -909,23 +908,6 @@
 
       loadStudentDetailsFromUrl();
     })();
-  </script>
-
-  <script>
-    document.addEventListener("DOMContentLoaded", function () {
-      const params = new URLSearchParams(window.location.search);
-      const logValue = params.get("log") || params.get("certificatemasterlog");
-      if (!logValue) return;
-
-      document.querySelectorAll("input").forEach(function (input) {
-        const info = ((input.labels && input.labels[0] && input.labels[0].innerText) || input.placeholder || input.name || input.id || "").toLowerCase();
-        if (info.includes("log")) {
-          input.value = logValue.trim();
-          input.dispatchEvent(new Event("input", { bubbles: true }));
-          input.dispatchEvent(new Event("change", { bubbles: true }));
-        }
-      });
-    });
   </script>
 </body>
 </html>
